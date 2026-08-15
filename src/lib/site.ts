@@ -2,7 +2,7 @@
 
 export const GUMROAD_URL = "https://gumroad.com/l/brokenkeyremapper-pro";
 
-export const PRO_PRICE_LABEL = "$29";
+export const PRO_PRICE_LABEL = "$9.99";
 export const PRO_VERSION = "v2.2";
 
 export const DOWNLOAD_V11 = "/downloads/BrokenKeyRemapper-v1.1.exe";
