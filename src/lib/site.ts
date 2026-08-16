@@ -5,8 +5,11 @@ export const GUMROAD_URL = "https://gumroad.com/l/brokenkeyremapper-pro";
 export const PRO_PRICE_LABEL = "$9.99";
 export const PRO_VERSION = "v2.2";
 
-export const DOWNLOAD_V11 = "/downloads/BrokenKeyRemapper-v1.1.exe";
-export const DOWNLOAD_V10 = "/downloads/BrokenKeyRemapper-v0.exe";
+import v10Asset from "@/assets/bkr-v10.exe.asset.json";
+import v11Asset from "@/assets/bkr-v11.exe.asset.json";
+
+export const DOWNLOAD_V11 = v11Asset.url;
+export const DOWNLOAD_V10 = v10Asset.url;
 
 export const SUPPORT_EMAIL = "paul.raimi.pr@gmail.com";
 
