@@ -1,6 +1,6 @@
 // Easy-to-edit site constants. Replace these with real values anytime.
 
-export const GUMROAD_URL = "https://gumroad.com/l/brokenkeyremapper-pro";
+export const GUMROAD_URL = "https://paulraimi.gumroad.com/l/fvagsp";
 
 export const PRO_PRICE_LABEL = "$9.99";
 export const PRO_VERSION = "v2.2";
