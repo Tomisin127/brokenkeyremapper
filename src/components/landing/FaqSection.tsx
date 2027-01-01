@@ -1,59 +1,16 @@
-import { motion } from "framer-motion";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SUPPORT_EMAIL } from "@/lib/site";
-
+import SectionHeading from "./SectionHeading";
 const faqs = [
-  { q: "Does it work on Mac or Linux?", a: "Not yet. Broken Key Remapper Pro is Windows only for now." },
-  { q: "Do I need AI for it to work?", a: "AI is the core of Pro and handles the hardest reconstructions with real-time local inference, but it stays optional. With the model switched off, the dictionary, bigram and learning engines keep working." },
-  { q: "Can I change the AI model?", a: "Yes. Pro talks to a local llama-server, so you can load any compatible GGUF model and swap it whenever you want a different speed or accuracy balance." },
-  { q: "Is v1.1 still free?", a: "Yes. Version 1.0 and version 1.1 stay free forever and remain downloadable on this page." },
-  { q: "How is Pro licensed?", a: "Through a Gumroad license key. One license activates one computer and is bound to that device." },
-  { q: "Can I move my license to a new PC?", a: `Yes. Deactivate the old device through Gumroad or contact support at ${SUPPORT_EMAIL} and we will move it for you.` },
-  { q: "Is my typing sent to the cloud?", a: "No. Prediction is local by design. Optional AI runs through a local llama-server on your own machine." },
-  { q: "Will it work in every application?", a: "It works system-wide on Windows. Some consoles, terminals and applications running with elevated privileges are more limited." },
-  { q: "What payment methods do you accept?", a: "Gumroad handles checkout, which supports cards and its other supported payment methods." },
-  { q: "What do I need for local MCP support?", a: "The latest version of Node.js must be installed on your computer for local MCP support to run." },
+ {q:"Will it work with my broken keyboard?",a:"Pro lets one working key stand in for several broken letters. Set up the mappings for your keyboard and use Shift + your mapped key to cycle when a prediction isn’t right. It can help with one to five dead keys and more, as long as you have working keys to use as stand-ins. It doesn’t repair the hardware or promise perfect predictions."},
+ {q:"Do I need AI or an internet connection?",a:"No. The built-in dictionary and learned words keep working without the additional AI engines. Local AI also works offline once your model is ready. x402 and Jev need an internet connection and are optional."},
+ {q:"Can I change the local AI model?",a:"Yes. Pro connects to a local llama-server. You can load a compatible GGUF model and change it to suit your computer and preferences."},
+ {q:"What is x402, in plain English?",a:"It’s a way to pay for online predictions as you use them, through BlockRun. You pay in USDC on Base, with no subscription. Create or import a wallet in the application, then set daily and per-call spending limits. These fees are separate from the Pro license."},
+ {q:"What happens if Jev is off or offline?",a:"The application keeps working with its built-in engines. Jev is an optional second opinion that re-ranks uncertain predictions. You need your own TypeSafe AI API key to enable it."},
+ {q:"Is my typing sent online?",a:"Local prediction stays on your PC. If you enable x402 or Jev, some typed context is sent to an online service to make a prediction. Keep these optional services off if you want prediction to stay local."},
+ {q:"Does it work on Mac or Linux?",a:"Not yet. Broken Key Remapper Pro is a Windows-only desktop application."},
+ {q:"Will it work in every application?",a:"It works across Windows applications, but some consoles, terminals and applications running with elevated privileges may be more limited."},
+ {q:"Are the earlier versions still free?",a:"Yes. Versions v1.0 and v1.1 remain free and downloadable in the pricing section. Pro adds the full prediction engine, personal learning and optional AI engines."},
+ {q:"How is the license tied to my PC?",a:`Your Gumroad license key activates one PC. If you need help with activation or moving to another computer, contact ${SUPPORT_EMAIL}.`},
 ];
-
-const FaqSection = () => (
-  <section id="faq" className="relative scroll-mt-20 py-24">
-    <div className="container mx-auto px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="mx-auto mb-12 max-w-2xl text-center"
-      >
-        <h2 className="mb-4 text-3xl font-bold md:text-4xl">
-          Frequently asked <span className="gradient-text">questions</span>
-        </h2>
-      </motion.div>
-
-      <div className="mx-auto max-w-3xl">
-        <Accordion type="single" collapsible className="space-y-3">
-          {faqs.map((f, i) => (
-            <AccordionItem
-              key={f.q}
-              value={`item-${i}`}
-              className="rounded-xl border border-border/50 bg-card/50 px-5"
-            >
-              <AccordionTrigger className="text-left text-sm font-medium hover:no-underline sm:text-base">
-                {f.q}
-              </AccordionTrigger>
-              <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-                {f.a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </div>
-    </div>
-  </section>
-);
-
-export default FaqSection;
+export default function FaqSection(){return <section id="faq" className="section-space page-width"><div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20"><div><SectionHeading label="A few good questions" title="Let’s clear things up."/><p className="text-sm leading-relaxed text-muted-foreground">Still have a question?<br/><a href={`mailto:${SUPPORT_EMAIL}`} className="inline-block py-3 text-primary underline underline-offset-4">Get in touch</a></p></div><Accordion type="single" collapsible>{faqs.map((f,i)=><AccordionItem key={f.q} value={`faq-${i}`}><AccordionTrigger className="gap-4 py-5 text-left text-sm hover:no-underline">{f.q}</AccordionTrigger><AccordionContent className="leading-relaxed text-muted-foreground">{f.a}</AccordionContent></AccordionItem>)}</Accordion></div></section>}

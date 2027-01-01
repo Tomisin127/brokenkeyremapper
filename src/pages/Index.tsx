@@ -1,37 +1,14 @@
 import Navbar from "@/components/landing/Navbar";
 import HeroSection from "@/components/landing/HeroSection";
-import ProblemSection from "@/components/landing/ProblemSection";
-import SolutionSection from "@/components/landing/SolutionSection";
-import FeaturesSection from "@/components/landing/FeaturesSection";
+import DemoSection from "@/components/landing/DemoSection";
 import HowItWorksSection from "@/components/landing/HowItWorksSection";
-import ComparisonSection from "@/components/landing/ComparisonSection";
-import FreeDownloadsSection from "@/components/landing/FreeDownloadsSection";
-import PricingSection from "@/components/landing/PricingSection";
-import AudienceSection from "@/components/landing/AudienceSection";
+import FeaturesSection from "@/components/landing/FeaturesSection";
+import EnginesSection from "@/components/landing/EnginesSection";
+import JevSection from "@/components/landing/JevSection";
 import PrivacySection from "@/components/landing/PrivacySection";
+import RequirementsSection from "@/components/landing/RequirementsSection";
+import PricingSection from "@/components/landing/PricingSection";
 import FaqSection from "@/components/landing/FaqSection";
-import FinalCtaSection from "@/components/landing/FinalCtaSection";
 import Footer from "@/components/landing/Footer";
-
-const Index = () => (
-  <div className="min-h-screen scroll-smooth">
-    <Navbar />
-    <main>
-      <HeroSection />
-      <ProblemSection />
-      <SolutionSection />
-      <FeaturesSection />
-      <HowItWorksSection />
-      <ComparisonSection />
-      <FreeDownloadsSection />
-      <PricingSection />
-      <AudienceSection />
-      <PrivacySection />
-      <FaqSection />
-      <FinalCtaSection />
-    </main>
-    <Footer />
-  </div>
-);
-
+const Index = () => <><Navbar/><main id="main"><HeroSection/><DemoSection/><HowItWorksSection/><FeaturesSection/><EnginesSection/><JevSection/><PrivacySection/><RequirementsSection/><PricingSection/><FaqSection/></main><Footer/></>;
 export default Index;

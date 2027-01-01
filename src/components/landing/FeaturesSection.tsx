@@ -1,81 +1,14 @@
-import { motion } from "framer-motion";
-import {
-  Layers,
-  Brain,
-  BookOpen,
-  GraduationCap,
-  Cpu,
-  ArrowLeftRight,
-  MonitorSmartphone,
-  Wand2,
-  FileDown,
-  Lock,
-  ToggleLeft,
-  KeyRound,
-  Sparkles,
-} from "lucide-react";
-
-
+import { BookOpen, GraduationCap, Power, Plus, ArrowLeftRight, Wand2, PanelsTopLeft, Palette, FileDown } from "lucide-react";
+import SectionHeading from "./SectionHeading";
 const features = [
-  { icon: Cpu, title: "AI inside your keyboard", description: "A small language model runs at the keystroke layer and reconstructs the character you meant, with real-time inference on device." },
-  { icon: Sparkles, title: "Bring your own model", description: "Point Pro at any local GGUF model through llama-server and switch models whenever you want a different speed or accuracy trade-off." },
-  { icon: Layers, title: "1-to-many key mapping", description: "Map several broken characters to one working key and keep typing with the keys you still have." },
-  { icon: Brain, title: "Context-aware prediction", description: "The engine uses what you already typed to choose the most likely next letter." },
-  { icon: BookOpen, title: "Dictionary + bigrams engine", description: "A large English word trie and bigram frequencies score candidates fast, so AI stays optional and the app never stalls." },
-  { icon: GraduationCap, title: "Personal learning", description: "Pro builds a private learned-words vocabulary from your own typing over time." },
-  { icon: ArrowLeftRight, title: "Shift-cycle control", description: "Hold Shift and press your host key to cycle through alternate candidates instantly." },
-  { icon: MonitorSmartphone, title: "Live HUD", description: "A small overlay shows what was typed and where the prediction came from: learned, dictionary or AI." },
-  { icon: Wand2, title: "Setup wizard & GUI", description: "Add and edit mappings, manage learned words, tune settings and review typing stats." },
-  { icon: FileDown, title: "Import / export config", description: "Move your mappings and preferences between machines in seconds." },
-  { icon: Lock, title: "Privacy first", description: "Inference runs on your device and the model file never leaves your machine." },
-  { icon: ToggleLeft, title: "F12 toggle", description: "Enable or disable remap mode instantly with a single key." },
-  { icon: KeyRound, title: "License system", description: "Gumroad license key, one PC per license, bound to your device." },
+ {icon:BookOpen,title:"A dictionary that does the thinking",description:"A built-in dictionary and common letter pairs help choose the most likely letter from what you’ve already typed."},
+ {icon:GraduationCap,title:"Learns the words you use",description:"A personal learning dictionary remembers your vocabulary over time. You can review and manage learned words."},
+ {icon:Power,title:"On and off in a keypress",description:"Press F12 to turn remapping on or off. Your ordinary keyboard is always one keypress away."},
+ {icon:Plus,title:"Add a key as you go",description:"Ctrl + F12 adds a key. Set up another stand-in without losing your place."},
+ {icon:ArrowLeftRight,title:"You get the final say",description:"Hold Shift and press your mapped key to cycle through alternate letters when the first guess isn’t right."},
+ {icon:Wand2,title:"A guided setup",description:"The setup wizard helps you add mappings and tune settings, without needing a technical background."},
+ {icon:PanelsTopLeft,title:"A small, helpful overlay",description:"The floating prediction HUD shows the chosen letter and where the prediction came from."},
+ {icon:Palette,title:"Make it comfortable",description:"Choose from multiple application themes to match your screen and your preferences."},
+ {icon:FileDown,title:"Keep your setup with you",description:"Import and export your mappings and preferences when you move between machines."},
 ];
-
-
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
-const item = { hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0, transition: { duration: 0.4 } } };
-
-const FeaturesSection = () => (
-  <section id="features" className="relative scroll-mt-20 py-24">
-    <div className="container mx-auto px-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="mx-auto mb-14 max-w-2xl text-center"
-      >
-        <h2 className="mb-4 text-3xl font-bold md:text-4xl">
-          Everything in <span className="gradient-text">Broken Key Remapper Pro</span>
-        </h2>
-        <p className="text-muted-foreground">
-          A predictive input layer that sits between your keyboard and Windows, built for real daily typing.
-        </p>
-      </motion.div>
-
-      <motion.div
-        variants={container}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {features.map((f) => (
-          <motion.div
-            key={f.title}
-            variants={item}
-            className="group rounded-2xl border border-border/50 bg-card/50 p-6 transition-all hover:border-primary/30 hover:bg-card gradient-card"
-          >
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
-              <f.icon className="h-5 w-5" />
-            </div>
-            <h3 className="mb-2 text-base font-semibold">{f.title}</h3>
-            <p className="text-sm leading-relaxed text-muted-foreground">{f.description}</p>
-          </motion.div>
-        ))}
-      </motion.div>
-    </div>
-  </section>
-);
-
-export default FeaturesSection;
+export default function FeaturesSection(){return <section id="features" className="section-space border-y border-border bg-card"><div className="page-width"><SectionHeading label="Thoughtful by design" title="Small features. A big relief.">Built for essays, emails, notes and all the ordinary things a broken key gets in the way of.</SectionHeading><div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{features.map(f=><div key={f.title}><f.icon className="mb-4 h-5 w-5 text-primary"/><h3 className="mb-2 text-lg font-medium">{f.title}</h3><p className="text-sm leading-relaxed text-muted-foreground">{f.description}</p></div>)}</div></div></section>}

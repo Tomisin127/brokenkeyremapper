@@ -1,0 +1,22 @@
+# Broken Key Remapper Pro
+
+> A Windows desktop application for people with broken or dead keyboard keys. One working key stands in for several missing letters. Prediction helps choose the intended letter; Shift + key cycles alternatives. It does not repair hardware or guarantee perfect predictions.
+
+## Product
+- [Product overview, browser demo and pricing](https://brokenkeyremapper.lovable.app/): Features, setup, prediction engines, privacy, requirements and FAQ.
+- [Purchase a license on Gumroad](https://paulraimi.gumroad.com/l/fvagsp): Pro v2.2 costs USD 9.99 once, one license per PC. Optional online predictions cost extra. Free legacy v1.0 and v1.1 downloads are available on the product page.
+
+## Features
+Built-in dictionary and letter-pair prediction, learned words, F12 to toggle remapping, Ctrl + F12 to add a key, Shift + key to cycle letters, setup wizard, floating prediction HUD, multiple themes, and import/export of mappings.
+
+## Prediction engines and privacy
+Local AI runs on the user's PC through a local llama-server with a compatible GGUF model. Users can change models. Local predictions stay on the PC and have no per-use fees.
+x402 through BlockRun is optional: pay per prediction in USDC on Base, no subscription, create or import a wallet in the application, daily and per-call spending limits. Some typed context is sent online.
+Auto uses local first with x402 as a configured backup. Off disables the additional AI engines; built-in dictionary and learned words still work.
+Jev is optional and re-ranks uncertain predictions using the user's TypeSafe AI API key. It sends some typed context online. The application keeps working if Jev is off or offline.
+
+## Requirements
+Windows. Node.js 20+ only for x402 and Jev. USDC on Base only for x402.
+
+## Support
+Email: paul.raimi.pr@gmail.com. Copyright Paul Raimi.
